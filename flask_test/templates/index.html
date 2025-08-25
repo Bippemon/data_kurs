@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="sv">
+<head>
+    <meta charset="UTF-8">
+    <title>Dogs i databasen</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: #f4f4f4;
+            margin: 0;
+            padding: 20px;
+        }
+        h1 {
+            color: #333;
+        }
+        table {
+            border-collapse: collapse;
+            width: 50%;
+            background-color: #fff;
+            box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+        }
+        th, td {
+            padding: 10px 15px;
+            border: 1px solid #ddd;
+            text-align: left;
+        }
+        th {
+            background-color: #007BFF;
+            color: white;
+        }
+        tr:hover {
+            background-color: #f1f1f1;
+        }
+        .empty {
+            margin-top: 15px;
+            color: #888;
+            font-style: italic;
+        }
+    </style>
+</head>
+<body>
+    <h1>Lista över hundar</h1>
+
+    {% if dogs %}
+        <table>
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Namn</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for dog in dogs %}
+                <tr>
+                    <td>{{ dog['id'] }}</td>
+                    <td>{{ dog['name'] }}</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    {% else %}
+        <p class="empty">Inga hundar hittades i databasen.</p>
+    {% endif %}
+</body>
+</html>

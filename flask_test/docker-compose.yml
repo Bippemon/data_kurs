@@ -1,0 +1,21 @@
+services:
+  web:
+    build: .
+    ports: 
+      - "5000:5000"
+    depends_on:
+      - mysql_db
+  
+
+  mysql_db:
+    image: mysql:8.0.43
+    environment:
+      MYSQL_ROOT_PASSWORD: example 
+      MYSQL_DATABASE: mydb
+    volumes:
+      - db_data:/var/lib/mysql
+    ports:
+      - "3306:3306"
+    
+volumes:
+  db_data:

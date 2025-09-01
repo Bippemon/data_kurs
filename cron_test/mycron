@@ -1,0 +1,1 @@
+* * * * * python3 /app/test.py >> /tmp/out.log 2>/tmp/err.log
